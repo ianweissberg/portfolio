@@ -86,4 +86,105 @@
       background: #fff; /* Pure white box background */
       border: 1px solid #e0e0e0; /* Subtle light-gray outline */
       padding: 16px; /* Inner cushioning around the text inside the box */
-      margin-bottom:
+      margin-bottom: 16px; /* Space between one project card and the next */
+      border-radius: 6px; /* Gently rounds the box corners */
+    }
+  </style>
+</head>
+
+<!-- The <body> contains everything actually visible to visitors on the webpage -->
+<body>
+
+  <!-- Top section containing your name, tagline, and clickable tab menu -->
+  <header>
+    <!-- <h1> is the primary page heading -->
+    <h1>Ian Weissberg</h1>
+
+    <!-- <p> stands for paragraph; class="subtitle" links this line to the .subtitle CSS rule above -->
+    <p class="subtitle">Geographic Information Science & Urban Planning</p>
+
+    <!-- <nav> holds your navigation buttons -->
+    <nav>
+      <!-- Each button runs the openTab() script below when clicked. -->
+      <!-- The first word ('about') matches the id="..." of the section it opens. -->
+      <!-- "active" marks About as the default open tab when the page first loads. -->
+      <button class="tab-btn active" onclick="openTab('about', this)">About</button>
+      <button class="tab-btn" onclick="openTab('projects', this)">Projects</button>
+      <button class="tab-btn" onclick="openTab('resume', this)">Resume</button>
+      <button class="tab-btn" onclick="openTab('contact', this)">Contact</button>
+    </nav>
+  </header>
+
+  <!-- <main> holds the actual content panels for each tab -->
+  <main>
+
+    <!-- TAB 1: ABOUT -->
+    <!-- id="about" lets the About button find this exact section; "active" makes it visible first -->
+    <section id="about" class="tab-content active">
+      <h2>About Me</h2>
+      <p>Hello! I am a Geographic Information Science student with experience in municipal mapping, ADA infrastructure digitization, and spatial analysis.</p>
+    </section>
+
+    <!-- TAB 2: PROJECTS -->
+    <!-- Hidden until the Projects button is clicked -->
+    <section id="projects" class="tab-content">
+      <h2>Projects</h2>
+
+      <!-- First project white card box -->
+      <div class="card">
+        <h3>Project One Title</h3>
+        <p>Brief description of the spatial analysis, tools used (ArcGIS Pro, Python, Field Maps), and outcomes.</p>
+        <!-- Tip: Paste an ArcGIS StoryMap or Web Map iframe embed code right here -->
+      </div>
+
+      <!-- Second project white card box (copy and paste this whole <div class="card">...</div> block to add more projects) -->
+      <div class="card">
+        <h3>Project Two Title</h3>
+        <p>Brief description of your second project.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: RESUME -->
+    <!-- Hidden until the Resume button is clicked -->
+    <section id="resume" class="tab-content">
+      <h2>Resume</h2>
+      <!-- <strong> makes the text inside it bold -->
+      <p><strong>Education:</strong> B.S. in Geographic Information Science, Minor in Urban and Community Studies (Expected May 2028)</p>
+      <p><strong>Experience:</strong> GIS Intern, Student Administrative Assistant</p>
+
+      <!-- <a href="..."> creates a clickable link. target="_blank" opens the PDF in a new browser tab -->
+      <p><a href="resume.pdf" target="_blank">Download Full Resume (PDF)</a></p>
+    </section>
+
+    <!-- TAB 4: CONTACT -->
+    <!-- Hidden until the Contact button is clicked -->
+    <section id="contact" class="tab-content">
+      <h2>Contact</h2>
+      <p>Email: your.email@example.com</p>
+      <!-- Replace the href URL and the visible link text with your real LinkedIn URL -->
+      <p>LinkedIn: <a href="https://linkedin.com" target="_blank">linkedin.com/in/yourprofile</a></p>
+    </section>
+
+  </main>
+
+  <!-- Opens the JavaScript section, which handles interactive behavior when you click buttons -->
+  <script>
+    // Defines the openTab action; "tabId" is the name of the section to open, "btn" is the button you clicked
+    function openTab(tabId, btn) {
+      // Finds every section with class="tab-content" and removes "active" so all tabs hide
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+
+      // Finds every button with class="tab-btn" and removes "active" so all buttons turn light gray
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      // Finds the one section matching the clicked button's tabId and adds "active" so it appears
+      document.getElementById(tabId).classList.add('active');
+
+      // Adds "active" to the button you just clicked so it turns dark charcoal
+      btn.classList.add('active');
+    }
+  </script>
+
+<!-- Closes the visible page body and the HTML document -->
+</body>
+</html>
