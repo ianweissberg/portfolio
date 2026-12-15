@@ -1,110 +1,89 @@
+<!-- Tells the web browser this document uses modern HTML5 -->
 <!DOCTYPE html>
+
+<!-- Opens the entire webpage container and tells search engines/browsers the language is English -->
 <html lang="en">
+
+<!-- The <head> contains behind-the-scenes settings that don't appear directly on the page -->
 <head>
+  <!-- Ensures special characters (like symbols or accents) display properly -->
   <meta charset="UTF-8">
+
+  <!-- Makes the webpage scale properly on phones and tablets instead of looking zoomed out -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The text that appears on the browser tab at the top of the screen -->
   <title>Ian Weissberg | GIS & Urban Planning</title>
+
+  <!-- Opens the CSS styling section, which controls colors, fonts, spacing, and layout -->
   <style>
+    /* Styles the entire webpage background and default text */
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
-      background-color: #fafafa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* Uses clean native system fonts */
+      max-width: 800px; /* Keeps the content column from stretching too wide on large monitors */
+      margin: 40px auto; /* Adds 40px of space at the top/bottom and centers the page left-to-right */
+      padding: 0 20px; /* Adds 20px of breathing room on the left and right edges on small screens */
+      line-height: 1.6; /* Sets comfortable vertical spacing between lines of text */
+      color: #222; /* Sets text color to dark charcoal (softer than pure black) */
+      background-color: #fafafa; /* Sets page background to a very light off-white */
     }
+
+    /* Styles the top banner area holding your name and navigation buttons */
     header {
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
+      border-bottom: 1px solid #ddd; /* Draws a thin gray horizontal divider line below the header */
+      padding-bottom: 16px; /* Adds space between the buttons and the gray divider line */
+      margin-bottom: 24px; /* Adds space below the divider line before the main content starts */
     }
-    h1 { margin: 0 0 4px 0; font-size: 1.8rem; }
-    .subtitle { color: #555; margin: 0 0 16px 0; }
-    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Styles your main name heading */
+    h1 {
+      margin: 0 0 4px 0; /* Removes default top space and leaves just 4px below your name */
+      font-size: 1.8rem; /* Makes your name roughly 1.8x larger than normal body text */
+    }
+
+    /* Styles the subtitle directly under your name */
+    .subtitle {
+      color: #555; /* Makes the subtitle medium gray so it sits visually behind your name */
+      margin: 0 0 16px 0; /* Adds 16px of space below the subtitle before the tab buttons */
+    }
+
+    /* Styles the container holding your tab buttons */
+    nav {
+      display: flex; /* Lines the buttons up side-by-side in a horizontal row */
+      gap: 10px; /* Puts 10px of space between each button */
+      flex-wrap: wrap; /* Lets buttons wrap onto a second line on narrow phone screens */
+    }
+
+    /* Styles the default (unselected) state of every tab button */
     nav button {
-      background: #eee;
-      border: 1px solid #ccc;
-      padding: 8px 16px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      border-radius: 4px;
+      background: #eee; /* Light gray button fill */
+      border: 1px solid #ccc; /* Thin medium-gray border around the button */
+      padding: 8px 16px; /* Inner cushioning: 8px top/bottom, 16px left/right */
+      cursor: pointer; /* Turns the mouse arrow into a pointing hand when hovering */
+      font-size: 0.95rem; /* Sets button text slightly smaller than body text */
+      border-radius: 4px; /* Slightly rounds the sharp corners of the buttons */
     }
+
+    /* Styles whichever tab button currently has the "active" label (the tab you are viewing) */
     nav button.active {
-      background: #222;
-      color: #fff;
-      border-color: #222;
+      background: #222; /* Dark charcoal button fill */
+      color: #fff; /* White button text */
+      border-color: #222; /* Matches border color to the dark fill */
     }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+
+    /* Hides all tab sections by default so only one shows at a time */
+    .tab-content {
+      display: none;
+    }
+
+    /* Makes whichever tab section has the "active" label visible on screen */
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Styles the white boxes used to separate individual projects */
     .card {
-      background: #fff;
-      border: 1px solid #e0e0e0;
-      padding: 16px;
-      margin-bottom: 16px;
-      border-radius: 6px;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>Ian Weissberg</h1>
-    <p class="subtitle">Geographic Information Science & Urban Planning</p>
-    <nav>
-      <button class="tab-btn active" onclick="openTab('about', this)">About</button>
-      <button class="tab-btn" onclick="openTab('projects', this)">Projects</button>
-      <button class="tab-btn" onclick="openTab('resume', this)">Resume</button>
-      <button class="tab-btn" onclick="openTab('contact', this)">Contact</button>
-    </nav>
-  </header>
-
-  <main>
-    <!-- TAB 1: ABOUT -->
-    <section id="about" class="tab-content active">
-      <h2>About Me</h2>
-      <p>Hello! I am a Geographic Information Science student with experience in municipal mapping, ADA infrastructure digitization, and spatial analysis.</p>
-    </section>
-
-    <!-- TAB 2: PROJECTS -->
-    <section id="projects" class="tab-content">
-      <h2>Projects</h2>
-      <div class="card">
-        <h3>Project One Title</h3>
-        <p>Brief description of the spatial analysis, tools used (ArcGIS Pro, Python, Field Maps), and outcomes.</p>
-        <!-- Tip: Paste an ArcGIS StoryMap or Web Map iframe embed code right here -->
-      </div>
-      <div class="card">
-        <h3>Project Two Title</h3>
-        <p>Brief description of your second project.</p>
-      </div>
-    </section>
-
-    <!-- TAB 3: RESUME -->
-    <section id="resume" class="tab-content">
-      <h2>Resume</h2>
-      <p><strong>Education:</strong> B.S. in Geographic Information Science, Minor in Urban and Community Studies (Expected May 2028)</p>
-      <p><strong>Experience:</strong> GIS Intern, Student Administrative Assistant</p>
-      <!-- Tip: Upload your resume.pdf to GitHub and link it below -->
-      <p><a href="resume.pdf" target="_blank">Download Full Resume (PDF)</a></p>
-    </section>
-
-    <!-- TAB 4: CONTACT -->
-    <section id="contact" class="tab-content">
-      <h2>Contact</h2>
-      <p>Email: your.email@example.com</p>
-      <p>LinkedIn: <a href="https://linkedin.com" target="_blank">linkedin.com/in/yourprofile</a></p>
-    </section>
-  </main>
-
-  <script>
-    function openTab(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-    }
-  </script>
-
-</body>
-</html>
+      background: #fff; /* Pure white box background */
+      border: 1px solid #e0e0e0; /* Subtle light-gray outline */
+      padding: 16px; /* Inner cushioning around the text inside the box */
+      margin-bottom:
